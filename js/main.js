@@ -8,8 +8,11 @@ import { makeTeams, teamStats, roundRobin, packSlots, standings, encodeShare, de
 // Zustand & Speicher
 // ------------------------------------------------------------------
 const store = createStore('anpfiff');
-const TEAM_COLORS = ['#3dffb5', '#8b6cff', '#ffc857', '#3cd7ff', '#ff6b8b', '#b6ff5c', '#ff9f5a', '#e4f5ee'];
-const TEAM_NAMES = ['Team Minze', 'Team Violett', 'Team Gold', 'Team Eis', 'Team Koralle', 'Team Limette', 'Team Orange', 'Team Schnee'];
+// Trikotfarben: jedes Team bekommt eine klassische Leibchen-Farbe
+const TEAM_COLORS = ['#ef4444', '#3b82f6', '#facc15', '#22c55e', '#e5e7eb', '#a855f7', '#14b8a6', '#ec4899'];
+const TEAM_NAMES = ['Team Rot', 'Team Blau', 'Team Gelb', 'Team Grün', 'Team Weiss', 'Team Lila', 'Team Türkis', 'Team Pink'];
+// frühere Standardnamen (Version mit Hub-Farben) → werden beim Laden übersetzt
+const OLD_NAMES = ['Team Minze', 'Team Violett', 'Team Gold', 'Team Eis', 'Team Koralle', 'Team Limette', 'Team Orange', 'Team Schnee'];
 const DEMO = [
   ['Lena', 4, 'Zuspiel'], ['Marco', 3, ''], ['Aylin', 5, 'Angriff'], ['Jonas', 2, ''], ['Sara', 3, 'Libero'], ['Luca', 4, 'Angriff'],
   ['Mia', 2, ''], ['Noah', 3, 'Zuspiel'], ['Elif', 4, ''], ['Tim', 3, 'Libero'], ['Chiara', 5, ''], ['Gian', 2, ''],
@@ -35,6 +38,17 @@ S.planOpts = Object.assign(fresh().planOpts, S.planOpts);
 S.pts = Object.assign(fresh().pts, S.pts);
 S.timer = Object.assign(fresh().timer, S.timer);
 const save = () => store.set('data', S);
+
+/** Ältere Spielstände auf die Trikotfarben umstellen (eigene Teamnamen bleiben erhalten) */
+function migrateColors(list) {
+  (list || []).forEach((t, i) => {
+    if (!TEAM_COLORS.includes(t.color)) t.color = TEAM_COLORS[i % TEAM_COLORS.length];
+    const old = OLD_NAMES.indexOf(t.name);
+    if (old >= 0) t.name = TEAM_NAMES[old];
+  });
+}
+migrateColors(S.teams);
+migrateColors(S.plan?.teams);
 
 const uid = () => Math.random().toString(36).slice(2, 9);
 const byId = () => new Map(S.players.map((p) => [p.id, p]));
@@ -766,7 +780,11 @@ function updateClock() {
   const rem = remaining();
   const total = S.timer.duration * 1000;
   const running = !!S.timer.endsAt;
-  $('.js-clock').textContent = fmtClock(rem);
+  // jede Ziffer in fester Breite, damit die schmale Anzeigeschrift beim Zählen nicht springt
+  const txt = fmtClock(rem);
+  const clockEl = $('.js-clock');
+  clockEl.innerHTML = [...txt].map((ch) => `<span class="${ch === ':' ? 'c' : 'd'}">${ch}</span>`).join('');
+  clockEl.setAttribute('aria-label', txt);
   $('.js-ring').style.strokeDashoffset = ended ? '0' : String(CIRC * (1 - rem / total));
   const clock = $('.clock');
   clock.classList.toggle('warn', running && rem <= 60000 && rem > 0);

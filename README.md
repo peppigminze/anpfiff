@@ -42,6 +42,11 @@ python3 -m http.server 8080   # dann http://localhost:8080
 - Läuft weiter, wenn du den Bereich wechselst oder die Seite neu lädst; hält den Bildschirm wach (Wake Lock, wo verfügbar)
 - Vollbild-Modus, Tastatur: Leertaste = Start/Pause, R = Zurücksetzen
 
+**Optik „Flutlicht“**
+- Stadion bei Nacht: Nachtblau, Signalorange und Flutlicht-Weiss
+- Oswald (schmale Anzeigetafel-Schrift) für Überschriften, Tabs und die Uhr, Sora für Fliesstext
+- Teams tragen klassische Trikotfarben: Rot, Blau, Gelb, Grün, Weiss, Lila, Türkis, Pink
+
 **Teilen**
 - Link mit Spielern, Teams, Spielplan und Resultaten (Base64 im `#`-Teil der URL, es wird nichts hochgeladen)
 - Wer den Link öffnet, kann die Daten übernehmen oder seine eigenen behalten
@@ -60,7 +65,7 @@ Aus den besten Lösungen wird zufällig eine gewählt. Fixierte Personen werden 
 
 ```
 index.html        Bereiche (Tabs), Dialoge, Icons
-css/base.css      Design-Tokens der Hub-Seite (peppigminze.com)
+css/base.css      Farbpalette „Flutlicht“ (CSS-Variablen), Schriften, Bausteine
 css/style.css     Layout
 js/main.js        Oberfläche: Spieler, Teams, Spielplan, Tabelle, Uhr, Teilen
 js/logic.js       reine Logik: faire Teams, Jeder-gegen-jeden, Felder, Tabelle, Teilen-Format
