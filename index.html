@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#05070A" />
+  <meta name="color-scheme" content="dark" />
+  <title>anpfiff · Teams, Spielplan &amp; Tabelle</title>
+  <meta name="description" content="Teams fair einteilen, Spielplan erstellen, Resultate eintragen und die Tabelle live mitverfolgen – fürs Volleyball-Training, Turniere und Gaming-Abende. Läuft offline im Browser." />
+  <meta property="og:title" content="anpfiff · Teams, Spielplan &amp; Tabelle" />
+  <meta property="og:description" content="Faire Teams in Sekunden, Spielplan für mehrere Felder, Live-Tabelle und Spieluhr." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="preview.png" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preload" href="fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16 5.2a3.2 3.2 0 010 6M18 14.4c1.6.7 2.6 2.2 3 4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3.5c2 0 3.2 1 4.3 2.6l2.4 4.8c1.1 1.6 2.3 2.6 4.3 2.6H21M3 17h3.5c1.4 0 2.4-.5 3.2-1.4M14.3 8.4C15.1 7.5 16.1 7 17.5 7H21M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-plan" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 9h17M8 3v3M16 3v3M7.5 13h4M7.5 16.5h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-table" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 01-8 0V4zM8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M10 15h4l1 4H9l1-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 13.5V9.5M9.5 2.5h5M19 6l1.5-1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.3a2.5 2.5 0 014.8.9c0 1.7-2.4 2.1-2.4 3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r="1.1" fill="currentColor"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4" stroke="currentColor" stroke-width="1.8"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3h6l-1 6 4 4H6l4-4-1-6zM12 13v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+      <symbol id="i-pin-on" viewBox="0 0 24 24"><path d="M9 3h6l-1 6 4 4H6l4-4-1-6z" fill="currentColor"/><path d="M12 13v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-cross" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="currentColor"/></symbol>
+      <symbol id="i-whistle" viewBox="0 0 24 24"><path d="M3 11.5a5.5 5.5 0 0010.6 2H20l1-5H10.4A5.5 5.5 0 003 11.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8.5" cy="11.5" r="1.6" fill="currentColor"/><path d="M14 8.5V6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 14 14"><path d="M12 2C7 2 3.6 4.6 3.2 9.6L2 11.5l1 .7 1.1-1.6C9.4 10.4 12 7 12 2z" fill="currentColor"/><path d="M4.6 9.6L9.5 4.7" stroke="#05070A" stroke-width=".9" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="atmo atmo-grid" aria-hidden="true"></div>
+  <div class="atmo atmo-scan" aria-hidden="true"></div>
+  <div class="atmo atmo-noise" aria-hidden="true"></div>
+  <noscript><p class="noscript">anpfiff braucht JavaScript.</p></noscript>
+
+  <div class="app" id="app">
+    <header class="top">
+      <a class="hub-link" href="https://peppigminze.com" aria-label="Zurück zu peppigminze.com"><svg class="leaf" aria-hidden="true"><use href="#i-leaf"/></svg>peppigminze.com</a>
+      <div class="brand">
+        <svg class="brand-icon" aria-hidden="true"><use href="#i-whistle"/></svg>
+        <span class="brand-name">an<span>pfiff</span></span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn js-share" type="button" aria-label="Teilen-Link erstellen" title="Teilen-Link"><svg aria-hidden="true"><use href="#i-share"/></svg></button>
+        <button class="icon-btn js-mute" type="button" aria-label="Ton aus"><svg aria-hidden="true"><use href="#i-sound"/></svg></button>
+        <button class="icon-btn" type="button" data-open="help" aria-label="Anleitung"><svg aria-hidden="true"><use href="#i-help"/></svg></button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Bereiche">
+      <button class="tab" role="tab" type="button" id="t-players" aria-controls="p-players" data-tab="players" aria-selected="true"><svg aria-hidden="true"><use href="#i-users"/></svg><span>Spieler</span><b class="tab-badge js-badge-players"></b></button>
+      <button class="tab" role="tab" type="button" id="t-teams" aria-controls="p-teams" data-tab="teams" aria-selected="false"><svg aria-hidden="true"><use href="#i-shuffle"/></svg><span>Teams</span></button>
+      <button class="tab" role="tab" type="button" id="t-plan" aria-controls="p-plan" data-tab="plan" aria-selected="false"><svg aria-hidden="true"><use href="#i-plan"/></svg><span>Spielplan</span></button>
+      <button class="tab" role="tab" type="button" id="t-table" aria-controls="p-table" data-tab="table" aria-selected="false"><svg aria-hidden="true"><use href="#i-table"/></svg><span>Tabelle</span></button>
+      <button class="tab" role="tab" type="button" id="t-timer" aria-controls="p-timer" data-tab="timer" aria-selected="false"><svg aria-hidden="true"><use href="#i-timer"/></svg><span>Uhr</span><b class="tab-badge js-badge-timer"></b></button>
+    </nav>
+
+    <main class="panels">
+      <!-- ======================= SPIELER ======================= -->
+      <section class="panel" id="p-players" role="tabpanel" aria-labelledby="t-players">
+        <div class="welcome glass hud" id="welcome" hidden>
+          <p class="label"><span class="pill"><span class="dot"></span>Bereit</span></p>
+          <h1 class="welcome-title">Faire Teams in Sekunden.</h1>
+          <p class="muted">Für Volleyball-Training, Turniere, Gaming-Abende und den Sportunterricht. Alles bleibt auf deinem Gerät.</p>
+          <ol class="steps3">
+            <li><b>1</b><span><strong>Spieler erfassen</strong> mit Stärke 1–5 und optional einer Rolle</span></li>
+            <li><b>2</b><span><strong>Teams einteilen</strong>: ausgeglichen, Rollen verteilt, Wünsche fixierbar</span></li>
+            <li><b>3</b><span><strong>Spielplan &amp; Tabelle</strong>: Resultate eintragen, Rangliste läuft live mit</span></li>
+          </ol>
+          <div class="row">
+            <button class="btn btn-primary js-demo" type="button">Beispiel laden</button>
+            <button class="btn btn-ghost js-focus-add" type="button">Selbst erfassen</button>
+          </div>
+        </div>
+
+        <div class="card glass">
+          <div class="card-head">
+            <h2 class="h2">Spieler</h2>
+            <span class="label js-count"></span>
+          </div>
+          <form class="add" id="add-form" autocomplete="off">
+            <label class="field grow"><span class="sr-only">Name</span><input id="add-name" maxlength="24" placeholder="Name" required /></label>
+            <div class="stars-input" role="radiogroup" aria-label="Stärke" id="add-strength"></div>
+            <label class="field tagf"><span class="sr-only">Rolle (optional)</span><input id="add-tag" maxlength="16" placeholder="Rolle (optional)" list="tag-list" /></label>
+            <button class="btn btn-primary" type="submit"><svg width="16" height="16" aria-hidden="true"><use href="#i-plus"/></svg>Hinzufügen</button>
+          </form>
+          <datalist id="tag-list"></datalist>
+          <div class="list-tools">
+            <button class="btn btn-ghost btn-sm js-all-in" type="button">Alle dabei</button>
+            <button class="btn btn-ghost btn-sm js-none-in" type="button">Niemand dabei</button>
+            <button class="btn btn-ghost btn-sm js-bulk" type="button">Mehrere einfügen</button>
+            <label class="sort label">Sortieren
+              <select id="sort-players"><option value="name">Name</option><option value="strength">Stärke</option><option value="present">Anwesend</option></select>
+            </label>
+          </div>
+          <ul class="plist" id="plist" aria-label="Spielerliste"></ul>
+          <p class="empty muted js-empty-players">Noch keine Spieler. Trag oben einen Namen ein oder lade das Beispiel.</p>
+        </div>
+      </section>
+
+      <!-- ======================= TEAMS ======================= -->
+      <section class="panel" id="p-teams" role="tabpanel" aria-labelledby="t-teams" hidden>
+        <div class="card glass">
+          <div class="card-head">
+            <h2 class="h2">Teams einteilen</h2>
+            <span class="label js-present"></span>
+          </div>
+          <div class="team-opts">
+            <div class="opt">
+              <span class="label">Einteilen nach</span>
+              <div class="seg" role="group" aria-label="Einteilen nach">
+                <button type="button" class="seg-btn" data-mode="count" aria-pressed="true">Anzahl Teams</button>
+                <button type="button" class="seg-btn" data-mode="size" aria-pressed="false">Spieler pro Team</button>
+              </div>
+            </div>
+            <div class="opt">
+              <span class="label js-step-label">Anzahl Teams</span>
+              <div class="stepper">
+                <button class="icon-btn js-step-minus" type="button" aria-label="weniger"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
+                <output class="mono js-step-val">2</output>
+                <button class="icon-btn js-step-plus" type="button" aria-label="mehr"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+              </div>
+            </div>
+            <div class="opt checks">
+              <label class="check"><input type="checkbox" id="opt-strength" checked /><i aria-hidden="true"></i>Stärke ausgleichen</label>
+              <label class="check"><input type="checkbox" id="opt-tags" checked /><i aria-hidden="true"></i>Rollen verteilen</label>
+              <label class="check"><input type="checkbox" id="opt-repeat" checked /><i aria-hidden="true"></i>Abwechslung zur letzten Einteilung</label>
+            </div>
+          </div>
+          <div class="row">
+            <button class="btn btn-primary js-make-teams" type="button"><svg width="16" height="16" aria-hidden="true"><use href="#i-shuffle"/></svg><span>Teams einteilen</span></button>
+            <span class="label js-team-hint"></span>
+          </div>
+        </div>
+
+        <div class="balance glass js-balance" hidden>
+          <div><span class="label">Ausgeglichenheit</span><strong class="js-balance-text"></strong></div>
+          <div class="meter" aria-hidden="true"><span class="js-balance-fill"></span></div>
+        </div>
+        <p class="hint muted js-move-hint" hidden>Tipp: Spieler antippen, dann ein anderes Team oder eine andere Person wählen, um zu verschieben oder zu tauschen. Mit der Nadel fixierst du jemanden für das nächste Mischen.</p>
+        <div class="teams" id="teams"></div>
+        <div class="row js-team-actions" hidden>
+          <button class="btn btn-ghost js-copy-teams" type="button"><svg width="16" height="16" aria-hidden="true"><use href="#i-copy"/></svg>Teams kopieren</button>
+          <button class="btn btn-ghost js-to-plan" type="button"><svg width="16" height="16" aria-hidden="true"><use href="#i-plan"/></svg>Spielplan erstellen</button>
+        </div>
+      </section>
+
+      <!-- ======================= SPIELPLAN ======================= -->
+      <section class="panel" id="p-plan" role="tabpanel" aria-labelledby="t-plan" hidden>
+        <div class="card glass">
+          <div class="card-head">
+            <h2 class="h2">Spielplan</h2>
+            <span class="label js-plan-info"></span>
+          </div>
+          <p class="muted js-plan-source"></p>
+          <div class="team-names js-team-names" hidden>
+            <label class="label" for="team-names">Feste Teams (eines pro Zeile)</label>
+            <textarea id="team-names" rows="5" placeholder="Team Rot&#10;Team Blau&#10;Team Gelb&#10;Team Grün"></textarea>
+          </div>
+          <div class="team-opts">
+            <div class="opt">
+              <span class="label">Felder / Plätze</span>
+              <div class="stepper">
+                <button class="icon-btn js-courts-minus" type="button" aria-label="weniger Felder"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
+                <output class="mono js-courts">1</output>
+                <button class="icon-btn js-courts-plus" type="button" aria-label="mehr Felder"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+              </div>
+            </div>
+            <div class="opt checks">
+              <label class="check"><input type="checkbox" id="opt-double" /><i aria-hidden="true"></i>Hin- und Rückrunde</label>
+            </div>
+          </div>
+          <div class="row">
+            <button class="btn btn-primary js-make-plan" type="button"><svg width="16" height="16" aria-hidden="true"><use href="#i-plan"/></svg><span>Spielplan erstellen</span></button>
+            <button class="btn btn-ghost js-copy-plan" type="button" hidden><svg width="16" height="16" aria-hidden="true"><use href="#i-copy"/></svg>Kopieren</button>
+          </div>
+        </div>
+        <div class="slots" id="slots"></div>
+      </section>
+
+      <!-- ======================= TABELLE ======================= -->
+      <section class="panel" id="p-table" role="tabpanel" aria-labelledby="t-table" hidden>
+        <div class="card glass">
+          <div class="card-head">
+            <h2 class="h2">Tabelle</h2>
+            <span class="label js-table-info"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="standings" id="standings">
+              <thead><tr><th scope="col">#</th><th scope="col" class="l">Team</th><th scope="col" title="Spiele">Sp</th><th scope="col" title="Siege">S</th><th scope="col" title="Unentschieden">U</th><th scope="col" title="Niederlagen">N</th><th scope="col" title="Tore oder Punkte">+:−</th><th scope="col" title="Differenz">Diff</th><th scope="col" title="Punkte">Pkt</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="empty muted js-empty-table">Sobald es einen Spielplan mit Resultaten gibt, steht hier die Rangliste.</p>
+          <div class="pts-set">
+            <span class="label">Punkte für</span>
+            <label>Sieg <input type="number" min="0" max="9" id="pts-win" value="3" /></label>
+            <label>Unentschieden <input type="number" min="0" max="9" id="pts-draw" value="1" /></label>
+            <label>Niederlage <input type="number" min="0" max="9" id="pts-loss" value="0" /></label>
+          </div>
+          <div class="row">
+            <button class="btn btn-ghost js-copy-table" type="button"><svg width="16" height="16" aria-hidden="true"><use href="#i-copy"/></svg>Tabelle kopieren</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= UHR ======================= -->
+      <section class="panel" id="p-timer" role="tabpanel" aria-labelledby="t-timer" hidden>
+        <div class="card glass timer-card" id="timer-card">
+          <div class="card-head">
+            <h2 class="h2">Spieluhr</h2>
+            <button class="icon-btn js-fullscreen" type="button" aria-label="Vollbild"><svg aria-hidden="true"><use href="#i-expand"/></svg></button>
+          </div>
+          <div class="clock">
+            <svg class="clock-ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="90" class="ring-bg"/><circle cx="100" cy="100" r="90" class="ring-fg js-ring"/></svg>
+            <div class="clock-face">
+              <output class="clock-time mono js-clock" aria-live="off">10:00</output>
+              <span class="label js-clock-state">bereit</span>
+            </div>
+          </div>
+          <div class="presets" role="group" aria-label="Spieldauer" id="presets"></div>
+          <div class="adjust">
+            <button class="btn btn-ghost btn-sm js-min-minus" type="button">−1 Min.</button>
+            <button class="btn btn-ghost btn-sm js-min-plus" type="button">+1 Min.</button>
+            <label class="check"><input type="checkbox" id="opt-half" /><i aria-hidden="true"></i>Signal zur Halbzeit</label>
+          </div>
+          <div class="row center">
+            <button class="btn btn-primary btn-lg js-timer-go" type="button"><svg width="18" height="18" aria-hidden="true"><use href="#i-play"/></svg><span>Start</span></button>
+            <button class="btn btn-ghost btn-lg js-timer-reset" type="button"><svg width="18" height="18" aria-hidden="true"><use href="#i-reset"/></svg>Zurücksetzen</button>
+          </div>
+          <p class="label center">Leertaste: Start/Pause · R: zurücksetzen · Die Uhr läuft auch weiter, wenn du den Bereich wechselst.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="foot label">Alle Daten bleiben in diesem Browser. Mit <svg width="12" height="12" aria-hidden="true"><use href="#i-share"/></svg> teilst du den aktuellen Stand als Link.</footer>
+  </div>
+
+  <!-- ======================= OVERLAYS ======================= -->
+  <div class="overlay" id="ov-help" hidden role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="panel-box glass hud wide">
+      <button class="icon-btn panel-close" type="button" data-close aria-label="Schliessen"><svg aria-hidden="true"><use href="#i-cross"/></svg></button>
+      <p class="label">Anleitung</p>
+      <h2 id="help-title" class="panel-title">So funktioniert anpfiff</h2>
+      <div class="help">
+        <section>
+          <h3>1 · Spieler</h3>
+          <p>Name, Stärke (1 bis 5 Sterne) und optional eine Rolle eintragen, z. B. <em>Zuspiel</em>, <em>Libero</em>, <em>Torwart</em> oder <em>Duelist</em>. Mit dem Schalter links markierst du, wer heute dabei ist. Über „Mehrere einfügen“ kannst du eine ganze Liste auf einmal übernehmen.</p>
+        </section>
+        <section>
+          <h3>2 · Teams</h3>
+          <p>anpfiff probiert viele Einteilungen durch und nimmt eine der fairsten: Die Stärke-Summen liegen so nah wie möglich beieinander, jede Rolle wird gleichmässig verteilt und es gibt Abwechslung zur letzten Einteilung. „Neu mischen“ liefert eine andere, ebenso faire Variante.</p>
+          <p>Antippen und verschieben: Person antippen, dann ein anderes Team (verschieben) oder eine andere Person (tauschen). Die Nadel fixiert jemanden in seinem Team.</p>
+        </section>
+        <section>
+          <h3>3 · Spielplan &amp; Tabelle</h3>
+          <p>Jedes Team spielt einmal gegen jedes andere (auf Wunsch zweimal). Mit mehreren Feldern laufen Spiele parallel, und niemand muss zweimal gleichzeitig spielen. Resultate direkt im Spielplan eintragen, die Tabelle rechnet live mit: Punkte, Differenz, erzielte Tore oder Punkte, dann der direkte Vergleich.</p>
+        </section>
+        <section>
+          <h3>4 · Uhr &amp; Teilen</h3>
+          <p>Die Spieluhr hupt am Ende (auf Wunsch auch zur Halbzeit). Über das Teilen-Symbol oben entsteht ein Link mit dem aktuellen Stand, z. B. für den Team-Chat. Wer ihn öffnet, kann die Daten übernehmen.</p>
+        </section>
+      </div>
+      <div class="panel-actions">
+        <button class="btn btn-primary" type="button" data-close data-autofocus>Alles klar</button>
+        <button class="btn btn-danger js-reset-all" type="button">Alle Daten löschen</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-bulk" hidden role="dialog" aria-modal="true" aria-labelledby="bulk-title">
+    <form class="panel-box glass hud" id="bulk-form">
+      <p class="label">Mehrere einfügen</p>
+      <h2 id="bulk-title" class="panel-title">Liste übernehmen</h2>
+      <p class="muted small">Eine Person pro Zeile. Optional mit Komma Stärke und Rolle: <span class="mono">Lena, 4, Zuspiel</span></p>
+      <textarea id="bulk-text" rows="8" data-autofocus placeholder="Lena, 4, Zuspiel&#10;Marco, 3&#10;Aylin"></textarea>
+      <div class="panel-actions">
+        <button class="btn btn-primary" type="submit">Übernehmen</button>
+        <button class="btn btn-ghost" type="button" data-close>Abbrechen</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="overlay" id="ov-edit" hidden role="dialog" aria-modal="true" aria-labelledby="edit-title">
+    <form class="panel-box glass hud" id="edit-form" autocomplete="off">
+      <p class="label">Spieler</p>
+      <h2 id="edit-title" class="panel-title">Bearbeiten</h2>
+      <label class="field"><span class="sr-only">Name</span><input id="edit-name" maxlength="24" required data-autofocus /></label>
+      <div class="stars-input big" role="radiogroup" aria-label="Stärke" id="edit-strength"></div>
+      <label class="field"><span class="sr-only">Rolle</span><input id="edit-tag" maxlength="16" placeholder="Rolle (optional)" list="tag-list" /></label>
+      <div class="panel-actions">
+        <button class="btn btn-primary" type="submit">Speichern</button>
+        <button class="btn btn-danger js-edit-delete" type="button"><svg width="16" height="16" aria-hidden="true"><use href="#i-trash"/></svg>Löschen</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="overlay" id="ov-import" hidden role="dialog" aria-modal="true" aria-labelledby="import-title" data-dismiss="false">
+    <div class="panel-box glass hud">
+      <p class="label">Geteilter Link</p>
+      <h2 id="import-title" class="panel-title">Daten übernehmen?</h2>
+      <p class="muted js-import-info"></p>
+      <div class="panel-actions">
+        <button class="btn btn-primary js-import-yes" type="button" data-autofocus>Übernehmen</button>
+        <button class="btn btn-ghost js-import-no" type="button">Meine Daten behalten</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-share" hidden role="dialog" aria-modal="true" aria-labelledby="share-title">
+    <div class="panel-box glass hud">
+      <button class="icon-btn panel-close" type="button" data-close aria-label="Schliessen"><svg aria-hidden="true"><use href="#i-cross"/></svg></button>
+      <p class="label">Teilen</p>
+      <h2 id="share-title" class="panel-title">Aktuellen Stand teilen</h2>
+      <p class="muted small">Der Link enthält Spieler, Teams, Spielplan und Resultate. Es wird nichts hochgeladen: Alles steckt im Link selbst.</p>
+      <label class="field"><span class="sr-only">Link</span><input id="share-url" readonly /></label>
+      <div class="panel-actions">
+        <button class="btn btn-primary js-share-copy" type="button" data-autofocus><svg width="16" height="16" aria-hidden="true"><use href="#i-copy"/></svg>Link kopieren</button>
+        <button class="btn btn-ghost js-share-native" type="button" hidden><svg width="16" height="16" aria-hidden="true"><use href="#i-share"/></svg>Teilen …</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toasts" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
